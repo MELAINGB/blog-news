@@ -30,7 +30,7 @@
     function render() {
       if (!annonce) return;
       document.title = annonce.titre + ' - Petites annonces';
-      const actions = user ? `<p><a href="/annonces/${annonce.id}/edit">Modifier</a></p>` : '';
+      const actions = user ? `<p class="actions"><a href="/annonces/${annonce.id}/edit" >Modifier</a></p>` : '';
       document.getElementById('contenu').innerHTML = `
         <article class="detail">
           <h1>${annonce.titre}</h1>

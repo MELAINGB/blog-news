@@ -29,7 +29,10 @@ header .who {
 header .who {
   opacity: .7;
 }
-
+.actions {
+  visibility: hidden;
+  gap: 8px;
+}
 .logo {
   font-weight: 700;
   font-size: 1.2rem;
