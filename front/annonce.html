@@ -15,25 +15,31 @@
 
   <script src="/js/common.js"></script>
   <script>
-    chargerEntete();
-
     const id = location.pathname.split('/').pop();
+    let user = null, annonce = null;
 
+    chargerEntete().then(u => { user = u; render(); });
     api('/api/annonces/' + id).then(({ ok, data: a }) => {
-      const contenu = document.getElementById('contenu');
       if (!ok) {
-        contenu.innerHTML = `<h1>Oups</h1><p class="error">${a.error}</p>`;
+        document.getElementById('contenu').innerHTML = `<h1>Oups</h1><p class="error">${a.error}</p>`;
         return;
       }
-      document.title = a.titre + ' - Petites annonces';
-      contenu.innerHTML = `
-        <article class="detail">
-          <h1>${a.titre}</h1>
-          <p class="prix">${a.prix} €</p>
-          <p>${a.description}</p>
-          <p class="meta">Annonce n°${a.id} — publiée par ${a.auteur}</p>
-        </article>`;
+      annonce = a; render();
     });
+
+    function render() {
+      if (!annonce) return;
+      document.title = annonce.titre + ' - Petites annonces';
+      const actions = user ? `<p><a href="/annonces/${annonce.id}/edit">Modifier</a></p>` : '';
+      document.getElementById('contenu').innerHTML = `
+        <article class="detail">
+          <h1>${annonce.titre}</h1>
+          <p class="prix">${annonce.prix} €</p>
+          <p>${annonce.description}</p>
+          <p class="meta">Annonce n°${annonce.id} — publiée par ${annonce.auteur}</p>
+          ${actions}
+        </article>`;
+    }
   </script>
 </body>
 </html>

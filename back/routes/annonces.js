@@ -34,4 +34,18 @@ router.post('/', requireLogin, (req, res) => {
   res.status(201).json({ id: result.lastInsertRowid });
 });
 
+router.put('/:id', requireLogin, (req, res) => {
+  const { titre, description, prix } = req.body;
+  if (!titre || !description || !prix) {
+    return res.status(400).json({ error: 'Tous les champs sont obligatoires.' });
+  }
+  const annonce = db.prepare('SELECT * FROM annonces WHERE id = ?').get(req.params.id);
+  if (!annonce) return res.status(404).json({ error: 'Annonce introuvable.' });
+
+  db.prepare('UPDATE annonces SET titre = ?, description = ?, prix = ? WHERE id = ?')
+    .run(titre, description, Number(prix), req.params.id);
+
+  res.json({ id: Number(req.params.id) });
+});
+
 module.exports = router;
