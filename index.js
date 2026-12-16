@@ -5,10 +5,12 @@ const path = require('path');
 const authRoutes = require('./back/routes/auth');
 const annoncesRoutes = require('./back/routes/annonces');
 const adminRoutes = require('./back/routes/admin');
+const helmet = require("helmet");
 
 const app = express();
 const PORT = 3000;
 
+app.use(helmet());
 app.use(express.json());
 app.use(session({
   secret: 'petites-annonces',
