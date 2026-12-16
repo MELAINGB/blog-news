@@ -1,10 +1,9 @@
 const path = require('path');
 const Database = require('better-sqlite3');
-
+const bcrypt = require('bcryptjs');
 
 const db = new Database(path.join(__dirname, '..', 'database.db'));
 
-// Création des tables
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -12,7 +11,6 @@ db.exec(`
     password TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'user'
   );
-
   CREATE TABLE IF NOT EXISTS annonces (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     titre TEXT NOT NULL,
@@ -23,11 +21,15 @@ db.exec(`
   );
 `);
 
-// Comptes de test
 const addUser = db.prepare(
   'INSERT OR IGNORE INTO users (username, password, role) VALUES (?, ?, ?)'
 );
-addUser.run('admin', 'admin123', 'admin');
-addUser.run('alice', 'alice123', 'user');
+
+// C1 : l'admin n'est plus en dur — il vient de l'environnement, haché
+if (process.env.ADMIN_USER && process.env.ADMIN_PASSWORD) {
+  addUser.run(process.env.ADMIN_USER, bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10), 'admin');
+}
+// utilisateur de test (haché)
+addUser.run('alice', bcrypt.hashSync('alice123', 10), 'user');
 
 module.exports = db;

@@ -6,7 +6,7 @@ const { requireAdmin } = require('../middlewares/auth');
 const router = express.Router();
 
 router.get('/users', requireAdmin, (req, res) => {
-  const users = db.prepare('SELECT id, username, password, role FROM users').all();
+  const users = db.prepare('SELECT id, username, role FROM users').all();
   res.json(users);
 });
 

@@ -5,6 +5,8 @@ const express = require('express');
 const db = require('../../config/db');
 
 const router = express.Router();
+const bcrypt = require('bcryptjs');
+
 
 router.post('/register', (req, res) => {
   const { username, password } = req.body;
@@ -15,9 +17,8 @@ router.post('/register', (req, res) => {
   if (existe) {
     return res.status(409).json({ error: 'Cet identifiant est déjà pris.' });
   }
-  const result = db.prepare(
-    'INSERT INTO users (username, password, role) VALUES (?, ?, ?)'
-  ).run(username, password, 'user');
+  const result = db.prepare('INSERT INTO users (username, password, role) VALUES (?, ?, ?)')
+  .run(username, bcrypt.hashSync(password, 10), 'user');
   req.session.user = { id: result.lastInsertRowid, username, role: 'user' };
   res.status(201).json(req.session.user);
 });
@@ -25,9 +26,9 @@ router.post('/register', (req, res) => {
 router.post('/login', (req, res) => {
   const { username, password } = req.body;
   const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
-  if (!user || user.password !== password) {
-    return res.status(401).json({ error: 'Identifiant ou mot de passe incorrect.' });
-  }
+if (!user || !bcrypt.compareSync(password, user.password)) {
+  return res.status(401).json({ error: 'Identifiant ou mot de passe incorrect.' });
+}
   req.session.user = { id: user.id, username: user.username, role: user.role };
   res.json(req.session.user);
 });

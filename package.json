@@ -20,9 +20,11 @@
   },
   "homepage": "https://github.com/MELAINGB/blog-news#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
-    "express-session": "^1.19.0"
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0"
   }
 }
