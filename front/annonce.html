@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annonce - Petites annonces</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <div id="contenu"></div>
+    <p><a href="/annonces">← Retour aux annonces</a></p>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    chargerEntete();
+
+    const id = location.pathname.split('/').pop();
+
+    api('/api/annonces/' + id).then(({ ok, data: a }) => {
+      const contenu = document.getElementById('contenu');
+      if (!ok) {
+        contenu.innerHTML = `<h1>Oups</h1><p class="error">${a.error}</p>`;
+        return;
+      }
+      document.title = a.titre + ' - Petites annonces';
+      contenu.innerHTML = `
+        <article class="detail">
+          <h1>${a.titre}</h1>
+          <p class="prix">${a.prix} €</p>
+          <p>${a.description}</p>
+          <p class="meta">Annonce n°${a.id} — publiée par ${a.auteur}</p>
+        </article>`;
+    });
+  </script>
+</body>
+</html>

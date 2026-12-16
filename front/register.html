@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription - Petites annonces</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <h1>Inscription</h1>
+    <p class="error" id="erreur"></p>
+    <form id="form">
+      <label>Identifiant <input name="username" required></label>
+      <label>Mot de passe <input name="password" type="password" required></label>
+      <button type="submit">Créer mon compte</button>
+    </form>
+    <p>Déjà inscrit ? <a href="/login">Connectez-vous</a></p>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    chargerEntete();
+
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { ok, data } = await api('/api/register', 'POST', lireFormulaire(e.target));
+      if (ok) {
+        location.href = '/annonces';
+      } else {
+        document.getElementById('erreur').textContent = data.error;
+      }
+    });
+  </script>
+</body>
+</html>
