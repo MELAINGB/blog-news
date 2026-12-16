@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../../config/db');
 const { requireLogin } = require('../middlewares/auth');
+const { validerAnnonce } = require('../middlewares/validation');
 
 const router = express.Router();
 
@@ -23,22 +24,16 @@ router.get('/:id', (req, res) => {
   res.json(annonce);
 });
 
-router.post('/', requireLogin, (req, res) => {
+router.post('/', requireLogin, validerAnnonce, (req, res) => {
   const { titre, description, prix } = req.body;
-  if (!titre || !description || !prix) {
-    return res.status(400).json({ error: 'Tous les champs sont obligatoires.' });
-  }
   const result = db.prepare(
     'INSERT INTO annonces (titre, description, prix, user_id) VALUES (?, ?, ?, ?)'
-  ).run(titre, description, Number(prix), req.session.user.id);
+  ).run(titre, description, prix, req.session.user.id);
   res.status(201).json({ id: result.lastInsertRowid });
 });
 
-router.put('/:id', requireLogin, (req, res) => {
+router.put('/:id', requireLogin, validerAnnonce, (req, res) => {
   const { titre, description, prix } = req.body;
-  if (!titre || !description || !prix) {
-    return res.status(400).json({ error: 'Tous les champs sont obligatoires.' });
-  }
   const annonce = db.prepare('SELECT * FROM annonces WHERE id = ?').get(req.params.id);
   if (!annonce) return res.status(404).json({ error: 'Annonce introuvable.' });
 
@@ -48,7 +43,7 @@ router.put('/:id', requireLogin, (req, res) => {
   }
 
   db.prepare('UPDATE annonces SET titre = ?, description = ?, prix = ? WHERE id = ?')
-    .run(titre, description, Number(prix), req.params.id);
+    .run(titre, description, prix, req.params.id);
 
   res.json({ id: Number(req.params.id) });
 });

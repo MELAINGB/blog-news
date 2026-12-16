@@ -3,14 +3,12 @@
 
 const express = require('express');
 const db = require('../../config/db');
+const { validerInscription, validerConnexion } = require('../middlewares/validation');
 
 const router = express.Router();
 
-router.post('/register', (req, res) => {
+router.post('/register', validerInscription, (req, res) => {
   const { username, password } = req.body;
-  if (!username || !password) {
-    return res.status(400).json({ error: 'Identifiant et mot de passe requis.' });
-  }
   const existe = db.prepare('SELECT id FROM users WHERE username = ?').get(username);
   if (existe) {
     return res.status(409).json({ error: 'Cet identifiant est déjà pris.' });
@@ -22,7 +20,7 @@ router.post('/register', (req, res) => {
   res.status(201).json(req.session.user);
 });
 
-router.post('/login', (req, res) => {
+router.post('/login', validerConnexion, (req, res) => {
   const { username, password } = req.body;
   const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
   if (!user || user.password !== password) {
