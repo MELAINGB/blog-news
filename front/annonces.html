@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annonces - Petites annonces</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <h1>Toutes les annonces</h1>
+    <p id="vide" hidden>Aucune annonce pour le moment.</p>
+    <div class="grid" id="liste"></div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    chargerEntete();
+
+    api('/api/annonces').then(({ data: annonces }) => {
+      if (annonces.length === 0) document.getElementById('vide').hidden = false;
+      let html = '';
+      for (const a of annonces) {
+        html += `
+          <a class="card" href="/annonces/${a.id}">
+            <h2>${a.titre}</h2>
+            <p class="prix">${a.prix} €</p>
+            <p class="meta">par ${a.auteur}</p>
+          </a>`;
+      }
+      document.getElementById('liste').innerHTML = html;
+    });
+  </script>
+</body>
+</html>

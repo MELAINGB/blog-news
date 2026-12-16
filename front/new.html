@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publier - Petites annonces</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <h1>Publier une annonce</h1>
+    <p class="error" id="erreur"></p>
+    <form id="form">
+      <label>Titre <input name="titre" required></label>
+      <label>Description <textarea name="description" rows="5" required></textarea></label>
+      <label>Prix (€) <input name="prix" type="number" step="0.01" min="0" required></label>
+      <button type="submit">Publier</button>
+    </form>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    // Page réservée aux utilisateurs connectés
+    chargerEntete().then(user => {
+      if (!user) location.href = '/login';
+    });
+
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { ok, data } = await api('/api/annonces', 'POST', lireFormulaire(e.target));
+      if (ok) {
+        location.href = '/annonces/' + data.id;
+      } else {
+        document.getElementById('erreur').textContent = data.error;
+      }
+    });
+  </script>
+</body>
+</html>
