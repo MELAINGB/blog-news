@@ -42,6 +42,11 @@ router.put('/:id', requireLogin, (req, res) => {
   const annonce = db.prepare('SELECT * FROM annonces WHERE id = ?').get(req.params.id);
   if (!annonce) return res.status(404).json({ error: 'Annonce introuvable.' });
 
+  // Seul l'auteur peut modifier son annonce IDOR 
+  if (annonce.user_id !== req.session.user.id) {
+    return res.status(403).json({ error: 'Vous ne pouvez modifier que vos propres annonces.' });
+  }
+
   db.prepare('UPDATE annonces SET titre = ?, description = ?, prix = ? WHERE id = ?')
     .run(titre, description, Number(prix), req.params.id);
 
