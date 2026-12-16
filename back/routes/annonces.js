@@ -1,6 +1,3 @@
-// 2. Publier une annonce : POST /api/annonces
-// 3. Lister et consulter : GET /api/annonces, GET /api/annonces/:id
-
 const express = require('express');
 const db = require('../../config/db');
 const { requireLogin } = require('../middlewares/auth');
