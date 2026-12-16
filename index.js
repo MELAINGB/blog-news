@@ -16,14 +16,14 @@ app.use(session({
   saveUninitialized: false,
 }));
 
-// ---------- BACK : API JSON ----------
-app.use('/api', authRoutes);              // /api/register, /api/login, /api/logout, /api/me
-app.use('/api/annonces', annoncesRoutes); // /api/annonces, /api/annonces/:id
-app.use('/api/admin', adminRoutes);       // /api/admin/users
+//appel api
+app.use('/api', authRoutes);              
+app.use('/api/annonces', annoncesRoutes); 
+app.use('/api/admin', adminRoutes);       
 
-// ---------- FRONT : pages HTML ----------
+//front
 const FRONT = path.join(__dirname, 'front');
-app.use(express.static(FRONT)); // style.css, js/...
+app.use(express.static(FRONT)); 
 
 const pages = {
   '/annonces': 'annonces.html',

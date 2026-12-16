@@ -1,4 +1,3 @@
-// 4. Page admin : GET /api/admin/users
 
 const express = require('express');
 const db = require('../../config/db');

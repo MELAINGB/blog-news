@@ -1,4 +1,4 @@
-// Contrôles d'accès de l'API (réponses en JSON)
+
 
 function requireLogin(req, res, next) {
   if (!req.session.user) {

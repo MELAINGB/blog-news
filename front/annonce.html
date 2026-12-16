@@ -17,7 +17,6 @@
   <script>
     chargerEntete();
 
-    // L'id est la fin de l'URL : /annonces/3 -> "3"
     const id = location.pathname.split('/').pop();
 
     api('/api/annonces/' + id).then(({ ok, data: a }) => {
