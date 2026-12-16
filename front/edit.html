@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modifier - Petites annonces</title>
-  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header></header>
@@ -20,28 +19,6 @@
   </main>
 
   <script src="/js/common.js"></script>
-  <script>
-    const id = location.pathname.split('/')[2]; // /annonces/:id/edit
-
-    chargerEntete().then(user => {
-      if (!user) location.href = '/login';
-    });
-
-    // Pré-remplir avec l'annonce existante
-    api('/api/annonces/' + id).then(({ ok, data: a }) => {
-      if (!ok) { document.getElementById('erreur').textContent = a.error; return; }
-      const f = document.getElementById('form');
-      f.titre.value = a.titre;
-      f.description.value = a.description;
-      f.prix.value = a.prix;
-    });
-
-    document.getElementById('form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const { ok, data } = await api('/api/annonces/' + id, 'PUT', lireFormulaire(e.target));
-      if (ok) location.href = '/annonces/' + id;
-      else document.getElementById('erreur').textContent = data.error;
-    });
-  </script>
+  <script src="/js/edit.js"></script>
 </body>
 </html>

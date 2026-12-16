@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publier - Petites annonces</title>
-  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header></header>
@@ -20,21 +19,6 @@
   </main>
 
   <script src="/js/common.js"></script>
-  <script>
-    // Page réservée aux utilisateurs connectés
-    chargerEntete().then(user => {
-      if (!user) location.href = '/login';
-    });
-
-    document.getElementById('form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const { ok, data } = await api('/api/annonces', 'POST', lireFormulaire(e.target));
-      if (ok) {
-        location.href = '/annonces/' + data.id;
-      } else {
-        document.getElementById('erreur').textContent = data.error;
-      }
-    });
-  </script>
+  <script src="/js/new.js"></script>
 </body>
 </html>

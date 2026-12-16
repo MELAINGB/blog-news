@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inscription - Petites annonces</title>
-  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header></header>
@@ -20,18 +19,6 @@
   </main>
 
   <script src="/js/common.js"></script>
-  <script>
-    chargerEntete();
-
-    document.getElementById('form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const { ok, data } = await api('/api/register', 'POST', lireFormulaire(e.target));
-      if (ok) {
-        location.href = '/annonces';
-      } else {
-        document.getElementById('erreur').textContent = data.error;
-      }
-    });
-  </script>
+  <script src="/js/register.js"></script>
 </body>
 </html>
