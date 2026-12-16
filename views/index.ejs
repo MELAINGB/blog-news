@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Petites annonces</title></head>
+<body>
+  <h1>Petites annonces</h1>
+  <% if (user) { %>
+    <p>Connecté en tant que <strong><%= user.username %></strong> (<%= user.role %>)</p>
+    <p>
+      <a href="/annonces">Voir les annonces</a> |
+      <a href="/annonces/new">Publier</a> |
+      <% if (user.role === 'admin') { %><a href="/admin">Admin</a> | <% } %>
+      <a href="/logout">Déconnexion</a>
+    </p>
+  <% } else { %>
+    <p><a href="/login">Se connecter</a> | <a href="/register">S'inscrire</a></p>
+  <% } %>
+</body>
+</html>

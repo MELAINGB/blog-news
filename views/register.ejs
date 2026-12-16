@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Inscription</title></head>
+<body>
+  <h1>Inscription</h1>
+  <% if (error) { %><p style="color:red"><%= error %></p><% } %>
+  <form method="post" action="/register">
+    <p><input name="username" placeholder="Nom d'utilisateur" required></p>
+    <p><input name="password" type="password" placeholder="Mot de passe" required></p>
+    <button>S'inscrire</button>
+  </form>
+  <p><a href="/login">Déjà un compte ? Se connecter</a></p>
+</body>
+</html>
