@@ -26,5 +26,4 @@ La page admin est sur http://localhost:3000/admin
 
 ## Utilisation de l'IA
 
-Outil : Claude Code. Utilisé pour planifier les étapes, la base SQLite,
-la configuration Docker, des exemples de code et ce README.
+Outil : Claude Code pour générer le style et  rappel de commandes docker.
