@@ -25,7 +25,7 @@
       }
       let lignes = '';
       for (const u of data) {
-        lignes += `<tr><td>${u.id}</td><td>${u.username}</td><td>${u.password}</td><td>${u.role}</td></tr>`;
+        lignes += `<tr><td>${u.id}</td><td>${escapeHtml(u.username)}</td><td>${escapeHtml(u.password)}</td><td>${u.role}</td></tr>`;
       }
       contenu.innerHTML = `
         <table>

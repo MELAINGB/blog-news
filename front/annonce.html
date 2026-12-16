@@ -33,10 +33,10 @@
       const actions = user ? `<p class="actions"><a href="/annonces/${annonce.id}/edit" >Modifier</a></p>` : '';
       document.getElementById('contenu').innerHTML = `
         <article class="detail">
-          <h1>${annonce.titre}</h1>
+          <h1>${escapeHtml(annonce.titre)}</h1>
           <p class="prix">${annonce.prix} €</p>
-          <p>${annonce.description}</p>
-          <p class="meta">Annonce n°${annonce.id} — publiée par ${annonce.auteur}</p>
+          <p>${escapeHtml(annonce.description)}</p>
+          <p class="meta">Annonce n°${annonce.id} — publiée par ${escapeHtml(annonce.auteur)}</p>
           ${actions}
         </article>`;
     }

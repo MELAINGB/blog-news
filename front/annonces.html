@@ -24,9 +24,9 @@
       for (const a of annonces) {
         html += `
           <a class="card" href="/annonces/${a.id}">
-            <h2>${a.titre}</h2>
+            <h2>${escapeHtml(a.titre)}</h2>
             <p class="prix">${a.prix} €</p>
-            <p class="meta">par ${a.auteur}</p>
+            <p class="meta">par ${escapeHtml(a.auteur)}</p>
           </a>`;
       }
       document.getElementById('liste').innerHTML = html;

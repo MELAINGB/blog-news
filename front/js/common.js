@@ -12,6 +12,16 @@ async function api(url, method = 'GET', body = null) {
   return { ok: res.ok, status: res.status, data };
 }
 
+// Neutralise les caractères spéciaux HTML (protection XSS)
+function escapeHtml(valeur) {
+  return String(valeur)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Affiche l'en-tête + menu, et renvoie l'utilisateur connecté (ou null)
 async function chargerEntete() {
   const { data: user } = await api('/api/me');
@@ -20,7 +30,7 @@ async function chargerEntete() {
   if (user) {
     menu += '<a href="/annonces/new">Publier</a>';
     if (user.role === 'admin') menu += '<a href="/admin">Admin</a>';
-    menu += `<span class="who">Connecté : ${user.username}</span>`;
+    menu += `<span class="who">Connecté : ${escapeHtml(user.username)}</span>`;
     menu += '<a href="#" id="logout">Déconnexion</a>';
   } else {
     menu += '<a href="/login">Connexion</a><a href="/register">Inscription</a>';
